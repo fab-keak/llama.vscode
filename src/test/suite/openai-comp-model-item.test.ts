@@ -143,6 +143,14 @@ suite("OpenAI-compatible model picker", () => {
         assert.strictEqual(item.detail, "bf16/auto:coding");
     });
 
+    test("uses the Cheaper Inference host for discovery and keeps the returned model ID", () => {
+        const endpoint = OPENAI_COMP_PROVIDERS[OpenAiProvidersKeys.CheaperInference];
+        assert.strictEqual(endpoint + "/v1/models", "https://api.cheaperinference.com/v1/models");
+        const item = formatOpenAiCompModelItem({ id: "gpt-5.4-mini" });
+        assert.strictEqual(item.label, "gpt-5.4-mini");
+        assert.strictEqual(item.detail, "gpt-5.4-mini");
+    });
+
     test("registers Infer without a duplicate API version segment", () => {
         const endpoint = OPENAI_COMP_PROVIDERS[OpenAiProvidersKeys.Infer];
         assert.strictEqual(endpoint, "https://infer.flow7.org");
